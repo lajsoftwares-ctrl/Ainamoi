@@ -2,15 +2,21 @@ name: Keep Supabase Awake
 
 on:
   schedule:
-    - cron: '0 6 * * *'  # Runs daily at 6 AM UTC
-  workflow_dispatch:       # Allows manual run from GitHub
+    - cron: '0 6 * * *'  # Daily at 6 AM UTC
+  workflow_dispatch:
 
 jobs:
   ping-supabase:
     runs-on: ubuntu-latest
     steps:
-      - name: Send heartbeat to Supabase
+      - name: Ping Project 1
         run: |
           curl -s -o /dev/null -w "%{http_code}\n" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
             "${{ secrets.SUPABASE_PROJECT_URL }}/auth/v1/health"
+      
+      - name: Ping Project 2
+        run: |
+          curl -s -o /dev/null -w "%{http_code}\n" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY_2 }}" \
+            "${{ secrets.SUPABASE_PROJECT_URL_2 }}/auth/v1/health"
